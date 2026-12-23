@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d33">
+  <title>EMA Monitor</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Market workspace</span>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-current">EMA monitor</span>
+      <span class="connection" id="connection"><span class="dot"></span><span id="connection-text">Connecting</span></span>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> INDEX ANALYTICS</p>
+        <h1>EMA-10 overview</h1>
+        <p class="subtitle">Explore the intraday exponential moving average for each stock in an index.</p>
+      </div>
+      <div class="session-tag"><span class="session-icon" aria-hidden="true">◷</span> 15-minute intervals</div>
+    </section>
+
+    <form class="filters" id="filters">
+      <label class="field">
+        <span>Index code</span>
+        <input id="index" name="index" value="NIFTY3" required autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Trading date</span>
+        <input id="date" name="date" type="date">
+      </label>
+      <button class="primary" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg>
+        Load data
+      </button>
+      <p class="filter-note">Leave the date blank to load the latest saved session.</p>
+    </form>
+
+    <section class="metrics" aria-label="Session summary">
+      <article class="metric"><span class="metric-label">Index</span><strong id="metric-index">—</strong><span class="metric-caption">Selected index</span></article>
+      <article class="metric"><span class="metric-label">Stocks tracked</span><strong id="metric-stocks">—</strong><span class="metric-caption">With EMA snapshots</span></article>
+      <article class="metric"><span class="metric-label">Latest interval</span><strong id="metric-time">—</strong><span class="metric-caption" id="metric-date">India time (IST)</span></article>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-heading">
+        <div><p class="section-label">INTRADAY SERIES</p><h2 id="chart-title">EMA by stock</h2></div>
+        <div class="mode-switch" aria-label="Chart display">
+          <button type="button" id="mode-price" class="selected" aria-pressed="true">Price ₹</button>
+          <button type="button" id="mode-change" aria-pressed="false">Change %</button>
+        </div>
+      </div>
+      <div id="legend" class="legend" aria-label="Toggle stock series"></div>
+      <div class="plot-wrap" id="plot-wrap">
+        <svg id="plot" role="img" aria-label="EMA-10 line chart" tabindex="0"></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div id="plot-message" class="plot-message" hidden></div>
+      </div>
+      <p id="chart-note" class="chart-note">EMA values are shown in Indian rupees. Select a stock to toggle its line.</p>
+    </section>
+
+    <section class="card readings" aria-labelledby="readings-title">
+      <div class="card-heading"><div><p class="section-label">LATEST BAR</p><h2 id="readings-title">Stock readings</h2></div><span class="reading-time" id="reading-time">—</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Stock</th><th>Close price</th><th>EMA-10</th><th>Position</th></tr></thead>
+          <tbody id="readings-body"><tr><td colspan="4" class="empty-row">Loading readings…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Market workspace <span>·</span> EMA-10 on 15-minute closing prices</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
